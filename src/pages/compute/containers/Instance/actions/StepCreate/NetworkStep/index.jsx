@@ -274,7 +274,12 @@ export class NetworkStep extends Base {
         type: 'select-table',
         // type: 'input',
         label: t('Ports'),
-        extraParams: { project_id: this.currentProjectId, status: 'DOWN' },
+        extraParams: {
+          project_id: this.currentProjectId,
+          status: 'DOWN',
+          device_owner: 'none',
+          device_id: [''],
+        },
         backendPageStore: this.portStore,
         isMulti: true,
         header: t(

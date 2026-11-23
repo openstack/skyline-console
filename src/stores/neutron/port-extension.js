@@ -20,6 +20,7 @@ import client from 'client';
 import List from 'stores/base-list';
 import Base from 'stores/base';
 import { isString } from 'lodash';
+import { filterUnboundPorts } from 'resources/neutron/port';
 
 export class PortStore extends Base {
   get client() {
@@ -205,7 +206,7 @@ export class PortStore extends Base {
           });
         }
       });
-      return newItems;
+      return filterUnboundPorts(newItems, filters);
     }
     const fips = (await globalFloatingIpsStore.pureFetchList()) || [];
     let newItems = items.map((it) => {
@@ -239,7 +240,7 @@ export class PortStore extends Base {
         console.warn('Failed to fetch instance names:', error);
       }
     }
-    return newItems;
+    return filterUnboundPorts(newItems, filters);
   }
 }
 
