@@ -19,6 +19,15 @@ import { idNameColumn } from 'utils/table';
 
 const { isIPv4 } = ipValidate;
 
+export const isUnboundPort = (port) => !port?.device_id && !port?.device_owner;
+
+export const filterUnboundPorts = (ports, filters = {}) => {
+  if (filters.device_owner !== 'none') {
+    return ports;
+  }
+  return (ports || []).filter(isUnboundPort);
+};
+
 export const portStatus = {
   ACTIVE: t('Active'),
   BUILD: t('Build'),
