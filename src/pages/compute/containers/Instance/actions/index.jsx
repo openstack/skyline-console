@@ -51,6 +51,7 @@ import ModifyTags from './ModifyTags';
 import Rescue from './Rescue';
 import Unrescue from './Unrescue';
 import Reset from './Reset';
+import ManageMetadata from './ManageMetadata';
 
 const statusActions = [
   StartAction,
@@ -137,6 +138,9 @@ const actionConfigs = {
       },
       {
         action: ModifyTags,
+      },
+      {
+        action: ManageMetadata,
       },
     ],
   },

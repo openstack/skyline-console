@@ -61,6 +61,16 @@ export class NovaClient extends Base {
             key: 'tags',
             method: 'put',
           },
+          {
+            name: 'getMetadata',
+            key: 'metadata',
+            method: 'get',
+          },
+          {
+            name: 'updateMetadata',
+            key: 'metadata',
+            method: 'put',
+          },
         ],
       },
       {

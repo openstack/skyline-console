@@ -1,0 +1,7 @@
+---
+features:
+  - |
+    Support managing the metadata of an instance. The metadata defined in the
+    Glance metadata definitions catalog for ``OS::Nova::Server`` can be applied
+    alongside custom key/value pairs, and the current metadata is shown on the
+    instance detail page.

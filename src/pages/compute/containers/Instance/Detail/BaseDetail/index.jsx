@@ -65,6 +65,7 @@ export class BaseDetail extends Base {
       this.imageCard,
       this.securityGroupCard,
       this.tagsCard,
+      this.metadataCard,
       this.keypairCard,
     ];
     if (!isIronicInstance(this.detailData)) {
@@ -97,6 +98,18 @@ export class BaseDetail extends Base {
     ];
     return {
       title: t('Tags Info'),
+      options,
+    };
+  }
+
+  get metadataCard() {
+    const metadata = toJS(this.detailData.metadata) || {};
+    const keys = Object.keys(metadata).sort();
+    const options = keys.length
+      ? keys.map((key) => ({ label: key, content: metadata[key] }))
+      : [{ label: t('Metadata'), content: '-' }];
+    return {
+      title: t('Metadata'),
       options,
     };
   }
